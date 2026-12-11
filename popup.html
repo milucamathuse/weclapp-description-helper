@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <title>Neuer Textbaustein</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <form id="form" class="card" autocomplete="off">
+    <header class="head">
+      <span class="brand" aria-hidden="true">
+        <svg viewBox="0 0 20 20"><path d="M5 6h10M5 10h10M5 14h6"/></svg>
+      </span>
+      <h1 class="title">Neuer Textbaustein</h1>
+    </header>
+
+    <label class="field">
+      <span class="label">Kategorie</span>
+      <select class="input select" id="category"></select>
+    </label>
+
+    <label class="field" id="new-wrap" hidden>
+      <span class="label">Name der neuen Kategorie</span>
+      <input class="input" id="new-category" maxlength="100" spellcheck="false" placeholder="z. B. Netzteil">
+    </label>
+
+    <label class="field">
+      <span class="label">Textbaustein</span>
+      <textarea class="input" id="text" rows="3" maxlength="500" placeholder="z. B. Port _ ohne Funktion"></textarea>
+    </label>
+
+    <p class="msg" id="msg" role="status"></p>
+
+    <div class="actions">
+      <button class="btn btn--primary" id="submit" type="submit" disabled>Hinzufügen</button>
+    </div>
+  </form>
+
+  <footer class="foot">
+    <span id="sync"></span>
+    <a id="open" href="#" target="_blank" rel="noopener">Alle ansehen</a>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="matcher.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

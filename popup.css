@@ -1,0 +1,89 @@
+/* Menke design system tokens, same as the web frontend (server/public/app.css). */
+:root {
+  --bg: #0a0a0a; --surface: #111113; --elevated: #161618; --hover: #1c1c1f;
+  --border: #27272a; --border-subtle: #1f1f23; --border-strong: #3f3f46;
+  --text-primary: #fafafa; --text-secondary: #d4d4d8; --text-muted: #a1a1aa; --text-dim: #82828b;
+  --primary: #1899b7; --primary-hover: #2bb3d2; --primary-pressed: #0b728c; --on-primary: #062830;
+  --primary-text: #1899b7; --error: #ef4444; --warning: #f59e0b; --success: #22c55e;
+  --font-display: "Segoe UI Variable Display", "Segoe UI Semibold", "Segoe UI", system-ui, sans-serif;
+  --font-sans: "Segoe UI Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
+  color-scheme: dark;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg: #f4f4f5; --surface: #ffffff; --elevated: #f9f9fb; --hover: #efeff1;
+    --border: #e4e4e7; --border-subtle: #f0f0f2; --border-strong: #a1a1aa;
+    --text-primary: #09090b; --text-secondary: #3f3f46; --text-muted: #52525b; --text-dim: #6b6b73;
+    --primary-text: #0b728c; --error: #c81e1e; --warning: #a15c00; --success: #15803d;
+    color-scheme: light;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  width: 360px;
+  font: 400 13px/1.45 var(--font-sans);
+  color: var(--text-primary);
+  background: var(--surface);
+  -webkit-font-smoothing: antialiased;
+}
+:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
+svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; }
+
+.card { display: grid; gap: 12px; padding: 16px 16px 12px; }
+.head { display: flex; align-items: center; gap: 10px; margin-bottom: 4px; }
+.brand {
+  display: grid; place-items: center; width: 28px; height: 28px; flex: none;
+  color: var(--on-primary); background: linear-gradient(135deg, var(--primary), var(--primary-pressed));
+  border-radius: 8px;
+}
+.title { margin: 0; font: 600 16px/1.35 var(--font-display); }
+
+.field { display: grid; gap: 6px; }
+.field[hidden] { display: none; }
+.label { font: 500 11px/1.4 var(--font-sans); color: var(--text-dim); }
+.input {
+  display: block; width: 100%; min-height: 32px; padding: 0 12px;
+  font: 400 13px/1.45 var(--font-sans); color: var(--text-primary);
+  background: var(--elevated); border: 1px solid var(--border); border-radius: 8px;
+  caret-color: var(--primary); transition: border-color 150ms ease-out;
+}
+textarea.input { padding: 7px 12px; resize: none; }
+.input::placeholder { color: var(--text-dim); }
+.input:hover { border-color: var(--border-strong); }
+.input:focus { border-color: var(--primary); outline: none; }
+.select {
+  appearance: none; padding-right: 32px; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--text-muted) 50%), linear-gradient(135deg, var(--text-muted) 50%, transparent 50%);
+  background-position: calc(100% - 16px) 50%, calc(100% - 12px) 50%;
+  background-size: 4px 4px; background-repeat: no-repeat;
+}
+.select option { color: var(--text-primary); background: var(--elevated); }
+
+.msg { margin: 0; min-height: 17px; font-size: 12px; color: var(--text-muted); }
+.msg--ok { color: var(--success); }
+.msg--warn { color: var(--warning); }
+.msg--error { color: var(--error); }
+
+.actions { display: flex; justify-content: flex-end; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 32px; padding: 0 16px;
+  font: 600 13px/1 var(--font-sans); border: 1px solid transparent; border-radius: 8px; cursor: pointer;
+  transition: background-color 150ms ease-out;
+}
+.btn--primary { color: var(--on-primary); background: var(--primary); }
+.btn--primary:hover { background: var(--primary-hover); }
+.btn--primary:active { background: var(--primary-pressed); }
+.btn:disabled { opacity: .5; cursor: default; pointer-events: none; }
+
+.foot {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 8px 16px; font-size: 11px; color: var(--text-dim);
+  background: var(--bg); border-top: 1px solid var(--border-subtle);
+}
+.foot a { color: var(--primary-text); text-decoration: none; white-space: nowrap; }
+.foot a:hover { text-decoration: underline; }
+.foot .warn { color: var(--warning); }

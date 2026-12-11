@@ -2,8 +2,9 @@
   const ta = document.getElementById('custom');
   const status = document.getElementById('status');
 
-  const bundled = await (await fetch(browser.runtime.getURL('phrases.txt'))).text();
-  document.getElementById('count').textContent = WeclappPhraseMatcher.parsePhrases(bundled).length;
+  const { teamPhrases } = await browser.storage.local.get('teamPhrases');
+  const team = teamPhrases || await (await fetch(browser.runtime.getURL('phrases.txt'))).text();
+  document.getElementById('count').textContent = WeclappPhraseMatcher.parsePhrases(team).length;
 
   ta.value = (await browser.storage.local.get('customPhrases')).customPhrases || '';
 

@@ -13,23 +13,28 @@
   let segStart = 0;
   let dismissed = false;
 
+  // Team list comes from the server (cached by background.js); the bundled
+  // phrases.txt is only a fallback for the very first start without a connection.
   async function loadPhrases() {
-    let bundled = '';
+    let stored = {};
     try {
-      bundled = await (await fetch(browser.runtime.getURL('phrases.txt'))).text();
-    } catch (e) {
-      console.error('[weclapp-Textbausteine] phrases.txt konnte nicht geladen werden', e);
-    }
-    let custom = '';
-    try {
-      custom = (await browser.storage.local.get('customPhrases')).customPhrases || '';
+      stored = await browser.storage.local.get(['customPhrases', 'teamPhrases']);
     } catch (e) { }
-    phrases = M.parsePhrases(custom + '\n[Team]\n' + bundled, 'Eigene');
+    let team = stored.teamPhrases || '';
+    if (!team) {
+      try {
+        team = await (await fetch(browser.runtime.getURL('phrases.txt'))).text();
+      } catch (e) {
+        console.error('[weclapp-Textbausteine] phrases.txt konnte nicht geladen werden', e);
+      }
+    }
+    phrases = M.parsePhrases((stored.customPhrases || '') + '\n[Team]\n' + team, 'Eigene');
   }
 
   loadPhrases();
+  browser.runtime.sendMessage({ type: 'refresh' }).catch(() => { });
   browser.storage.onChanged.addListener((changes) => {
-    if (changes.customPhrases) loadPhrases();
+    if (changes.customPhrases || changes.teamPhrases) loadPhrases();
   });
 
   function isTarget(el) {
@@ -182,6 +187,7 @@
     if (isTarget(e.target)) {
       input = e.target;
       dismissed = false;
+      browser.runtime.sendMessage({ type: 'refresh' }).catch(() => { });
     } else if (e.target !== host) {
       input = null;
       hide();

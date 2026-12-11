@@ -1,8 +1,8 @@
 {
   "manifest_version": 2,
   "name": "weclapp Textbausteine",
-  "version": "1.0.0",
-  "description": "Vorschläge aus der Textbaustein-Liste beim Ausfüllen des weclapp-Feldes \"Beschreibung\".",
+  "version": "1.2.0",
+  "description": "Vorschläge aus der Team-Liste der Textbausteine beim Ausfüllen des weclapp-Feldes \"Beschreibung\". Neue Textbausteine legst du über das Symbol in der Toolbar an.",
   "icons": {
     "48": "icon.svg",
     "96": "icon.svg"
@@ -12,22 +12,45 @@
       "id": "weclapp-textbausteine@menke-it.de",
       "strict_min_version": "115.0",
       "data_collection_permissions": {
-        "required": ["none"]
+        "required": [
+          "none"
+        ]
       }
     }
   },
   "permissions": [
-    "storage"
+    "storage",
+    "http://10.78.10.6/*"
   ],
+  "background": {
+    "scripts": [
+      "config.js",
+      "background.js"
+    ],
+    "persistent": false
+  },
+  "browser_action": {
+    "default_title": "Neuer Textbaustein",
+    "default_icon": "icon.svg",
+    "default_popup": "popup.html"
+  },
   "content_scripts": [
     {
-      "matches": ["https://*.weclapp.com/*"],
-      "js": ["matcher.js", "content.js"],
+      "matches": [
+        "https://*.weclapp.com/*"
+      ],
+      "js": [
+        "matcher.js",
+        "content.js",
+        "grade.js"
+      ],
       "all_frames": true,
       "run_at": "document_idle"
     }
   ],
-  "web_accessible_resources": ["phrases.txt"],
+  "web_accessible_resources": [
+    "phrases.txt"
+  ],
   "options_ui": {
     "page": "options.html",
     "open_in_tab": false
